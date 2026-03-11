@@ -1,0 +1,585 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>$GODOT — The Meme Coin You'll Always Be Waiting For</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,700;1,400&display=swap');
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    :root {
+      --gold: #FFD700;
+      --gold-dark: #B8860B;
+      --deep-purple: #0a0a2e;
+      --purple: #1a1a4e;
+      --accent: #FF6B35;
+      --glass: rgba(255, 255, 255, 0.05);
+      --glass-border: rgba(255, 255, 255, 0.1);
+    }
+
+    body {
+      font-family: 'Space Grotesk', sans-serif;
+      background: var(--deep-purple);
+      color: #e0e0e0;
+      overflow-x: hidden;
+    }
+
+    /* Animated background */
+    .bg-animation {
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    .floating-coin {
+      position: absolute;
+      font-size: 24px;
+      opacity: 0.1;
+      animation: float linear infinite;
+    }
+
+    @keyframes float {
+      0% { transform: translateY(110vh) rotate(0deg); opacity: 0; }
+      10% { opacity: 0.1; }
+      90% { opacity: 0.1; }
+      100% { transform: translateY(-10vh) rotate(360deg); opacity: 0; }
+    }
+
+    /* Navigation */
+    nav {
+      position: fixed;
+      top: 0;
+      width: 100%;
+      padding: 1rem 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      z-index: 100;
+      background: rgba(10, 10, 46, 0.8);
+      backdrop-filter: blur(20px);
+      border-bottom: 1px solid var(--glass-border);
+    }
+
+    .nav-logo {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      font-weight: 700;
+      font-size: 1.3rem;
+      color: var(--gold);
+    }
+
+    .nav-logo img {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 2rem;
+      list-style: none;
+    }
+
+    .nav-links a {
+      color: #aaa;
+      text-decoration: none;
+      font-size: 0.95rem;
+      transition: color 0.3s;
+    }
+
+    .nav-links a:hover { color: var(--gold); }
+
+    /* Hero Section */
+    .hero {
+      position: relative;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 2rem;
+      z-index: 1;
+    }
+
+    .hero-coin {
+      width: 200px;
+      height: 200px;
+      border-radius: 50%;
+      animation: pulse 3s ease-in-out infinite;
+      margin-bottom: 2rem;
+      box-shadow: 0 0 60px rgba(255, 215, 0, 0.3);
+    }
+
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); box-shadow: 0 0 60px rgba(255, 215, 0, 0.3); }
+      50% { transform: scale(1.05); box-shadow: 0 0 80px rgba(255, 215, 0, 0.5); }
+    }
+
+    .hero h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(3rem, 8vw, 6rem);
+      color: var(--gold);
+      margin-bottom: 0.5rem;
+      text-shadow: 0 0 40px rgba(255, 215, 0, 0.3);
+    }
+
+    .hero .tagline {
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      font-size: clamp(1.1rem, 3vw, 1.6rem);
+      color: #ccc;
+      margin-bottom: 2rem;
+      max-width: 600px;
+    }
+
+    .hero .quote {
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      color: #888;
+      font-size: 1rem;
+      margin-bottom: 3rem;
+    }
+
+    .cta-buttons {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .btn {
+      padding: 0.9rem 2rem;
+      border-radius: 50px;
+      font-family: 'Space Grotesk', sans-serif;
+      font-weight: 600;
+      font-size: 1rem;
+      text-decoration: none;
+      transition: all 0.3s;
+      cursor: pointer;
+      border: none;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--gold), var(--accent));
+      color: #000;
+      box-shadow: 0 4px 20px rgba(255, 215, 0, 0.3);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 30px rgba(255, 215, 0, 0.5);
+    }
+
+    .btn-secondary {
+      background: var(--glass);
+      color: var(--gold);
+      border: 1px solid var(--gold-dark);
+    }
+
+    .btn-secondary:hover {
+      background: rgba(255, 215, 0, 0.1);
+      transform: translateY(-2px);
+    }
+
+    /* Stats Bar */
+    .stats-bar {
+      display: flex;
+      justify-content: center;
+      gap: 3rem;
+      padding: 2rem;
+      flex-wrap: wrap;
+      z-index: 1;
+      position: relative;
+    }
+
+    .stat-item {
+      text-align: center;
+    }
+
+    .stat-value {
+      font-size: 2rem;
+      font-weight: 700;
+      color: var(--gold);
+    }
+
+    .stat-label {
+      font-size: 0.85rem;
+      color: #888;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+    }
+
+    /* Glass Card Sections */
+    section {
+      position: relative;
+      z-index: 1;
+      padding: 4rem 2rem;
+    }
+
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.5rem;
+      color: var(--gold);
+      text-align: center;
+      margin-bottom: 1rem;
+    }
+
+    .section-subtitle {
+      text-align: center;
+      color: #888;
+      font-size: 1.1rem;
+      margin-bottom: 3rem;
+      max-width: 600px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    /* Image Gallery */
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.5rem;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .gallery-card {
+      background: var(--glass);
+      border: 1px solid var(--glass-border);
+      border-radius: 16px;
+      overflow: hidden;
+      transition: transform 0.3s, box-shadow 0.3s;
+      backdrop-filter: blur(10px);
+    }
+
+    .gallery-card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+    }
+
+    .gallery-card img {
+      width: 100%;
+      aspect-ratio: 1;
+      object-fit: cover;
+    }
+
+    .gallery-card .caption {
+      padding: 1rem;
+      font-style: italic;
+      color: #aaa;
+      font-size: 0.9rem;
+    }
+
+    /* About Section */
+    .about-content {
+      max-width: 800px;
+      margin: 0 auto;
+      display: grid;
+      gap: 2rem;
+    }
+
+    .glass-card {
+      background: var(--glass);
+      border: 1px solid var(--glass-border);
+      border-radius: 16px;
+      padding: 2rem;
+      backdrop-filter: blur(10px);
+    }
+
+    .glass-card h3 {
+      color: var(--gold);
+      font-size: 1.3rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .glass-card p {
+      color: #bbb;
+      line-height: 1.7;
+    }
+
+    /* Tokenomics */
+    .tokenomics-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 1.5rem;
+      max-width: 900px;
+      margin: 0 auto;
+    }
+
+    .token-item {
+      background: var(--glass);
+      border: 1px solid var(--glass-border);
+      border-radius: 16px;
+      padding: 1.5rem;
+      text-align: center;
+      backdrop-filter: blur(10px);
+    }
+
+    .token-item .label {
+      color: #888;
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      margin-bottom: 0.5rem;
+    }
+
+    .token-item .value {
+      color: var(--gold);
+      font-size: 1.5rem;
+      font-weight: 700;
+      word-break: break-all;
+    }
+
+    .token-item .value.small {
+      font-size: 0.8rem;
+      font-weight: 400;
+      color: #aaa;
+    }
+
+    /* Contract Address */
+    .contract-box {
+      max-width: 700px;
+      margin: 2rem auto 0;
+      background: rgba(255, 215, 0, 0.05);
+      border: 1px solid var(--gold-dark);
+      border-radius: 12px;
+      padding: 1rem 1.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .contract-box .address {
+      font-family: 'Courier New', monospace;
+      font-size: 0.85rem;
+      color: var(--gold);
+      word-break: break-all;
+    }
+
+    .copy-btn {
+      padding: 0.5rem 1rem;
+      background: var(--gold-dark);
+      color: #000;
+      border: none;
+      border-radius: 8px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      font-family: 'Space Grotesk', sans-serif;
+    }
+
+    .copy-btn:hover {
+      background: var(--gold);
+    }
+
+    /* Footer */
+    footer {
+      position: relative;
+      z-index: 1;
+      text-align: center;
+      padding: 3rem 2rem;
+      border-top: 1px solid var(--glass-border);
+      color: #555;
+      font-size: 0.85rem;
+    }
+
+    footer .beckett {
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      color: #666;
+      font-size: 1.1rem;
+      margin-bottom: 1rem;
+    }
+
+    /* Scrollbar */
+    ::-webkit-scrollbar { width: 8px; }
+    ::-webkit-scrollbar-track { background: var(--deep-purple); }
+    ::-webkit-scrollbar-thumb { background: var(--gold-dark); border-radius: 4px; }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      nav { padding: 0.75rem 1rem; }
+      .nav-links { display: none; }
+      .stats-bar { gap: 1.5rem; }
+      .stat-value { font-size: 1.5rem; }
+    }
+  </style>
+</head>
+<body>
+  <!-- Animated background coins -->
+  <div class="bg-animation" id="bgAnimation"></div>
+
+  <!-- Navigation -->
+  <nav>
+    <div class="nav-logo">
+      <img src="logo.png" alt="GODOT">
+      <span>$GODOT</span>
+    </div>
+    <ul class="nav-links">
+      <li><a href="#about">About</a></li>
+      <li><a href="#gallery">Gallery</a></li>
+      <li><a href="#tokenomics">Tokenomics</a></li>
+      <li><a href="https://solscan.io/token/9mgsokj4HoDXngy2owU7AFKNaR1NNZTLx2PBxvdx2Nak?cluster=devnet" target="_blank">Solscan</a></li>
+    </ul>
+  </nav>
+
+  <!-- Hero -->
+  <section class="hero">
+    <img src="logo.png" alt="GODOT Coin" class="hero-coin">
+    <h1>$GODOT</h1>
+    <p class="tagline">The meme coin you'll always be waiting for.</p>
+    <p class="quote">"Let's go." &mdash; "We can't." &mdash; "Why not?" &mdash; "We're waiting for Godot."</p>
+    <div class="cta-buttons">
+      <a href="https://solscan.io/token/9mgsokj4HoDXngy2owU7AFKNaR1NNZTLx2PBxvdx2Nak?cluster=devnet" target="_blank" class="btn btn-primary">View on Solscan</a>
+      <button class="btn btn-secondary" onclick="copyAddress()">Copy Contract</button>
+    </div>
+  </section>
+
+  <!-- Stats -->
+  <div class="stats-bar">
+    <div class="stat-item">
+      <div class="stat-value">1B</div>
+      <div class="stat-label">Total Supply</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-value">0%</div>
+      <div class="stat-label">Tax</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-value">Devnet</div>
+      <div class="stat-label">Network</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-value" id="waitTime">0d 0h 0m</div>
+      <div class="stat-label">Time Spent Waiting</div>
+    </div>
+  </div>
+
+  <!-- About -->
+  <section id="about">
+    <h2 class="section-title">What is $GODOT?</h2>
+    <p class="section-subtitle">A tribute to the greatest wait in literary history &mdash; now on the blockchain.</p>
+    <div class="about-content">
+      <div class="glass-card">
+        <h3>The Eternal Wait</h3>
+        <p>In Samuel Beckett's absurdist masterpiece, two characters wait endlessly for someone named Godot who never arrives. Sound familiar? That's right &mdash; it's every crypto investor's experience. The pump is always coming. Godot is always on his way. And yet, here we are. Still waiting.</p>
+      </div>
+      <div class="glass-card">
+        <h3>Why $GODOT?</h3>
+        <p>Because every other meme coin promises the moon. We promise you'll wait for it. And wait. And wait some more. That's not a bug &mdash; that's the philosophy. Vladimir and Estragon didn't paper-hand. Neither should you. Diamond hands aren't a strategy; they're an existential condition.</p>
+      </div>
+      <div class="glass-card">
+        <h3>The Absurdist Advantage</h3>
+        <p>While other projects scramble for utility, $GODOT embraces the beautiful absurdity of it all. No roadmap (because where are we going?). No promises (they never kept them anyway). Just pure, unfiltered waiting. Together.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Gallery -->
+  <section id="gallery">
+    <h2 class="section-title">The Gallery of Waiting</h2>
+    <p class="section-subtitle">Scenes from the longest hold in crypto history.</p>
+    <div class="gallery">
+      <div class="gallery-card">
+        <img src="hero1.png" alt="Still Waiting">
+        <div class="caption">"The rockets launch. He remains on the bench. This is the way."</div>
+      </div>
+      <div class="gallery-card">
+        <img src="hero2.png" alt="Bus Stop">
+        <div class="caption">"The $PUMP bus is always running late. Always."</div>
+      </div>
+      <div class="gallery-card">
+        <img src="hero3.png" alt="Shall we go?">
+        <div class="caption">"Shall we go?" "Yes, let's go." They do not move.</div>
+      </div>
+      <div class="gallery-card">
+        <img src="hero4.png" alt="Loading Godot">
+        <div class="caption">"Loading... Godot. 99%. Please wait forever."</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Tokenomics -->
+  <section id="tokenomics">
+    <h2 class="section-title">Tokenomics</h2>
+    <p class="section-subtitle">Simple. Clean. Like the barren landscape of Act II.</p>
+    <div class="tokenomics-grid">
+      <div class="token-item">
+        <div class="label">Total Supply</div>
+        <div class="value">1,000,000,000</div>
+      </div>
+      <div class="token-item">
+        <div class="label">Decimals</div>
+        <div class="value">9</div>
+      </div>
+      <div class="token-item">
+        <div class="label">Network</div>
+        <div class="value">Solana Devnet</div>
+      </div>
+      <div class="token-item">
+        <div class="label">Tax</div>
+        <div class="value">0%</div>
+      </div>
+    </div>
+    <div class="contract-box">
+      <div>
+        <div style="color: #888; font-size: 0.75rem; text-transform: uppercase; letter-spacing: 2px; margin-bottom: 4px;">Contract Address</div>
+        <div class="address" id="contractAddress">9mgsokj4HoDXngy2owU7AFKNaR1NNZTLx2PBxvdx2Nak</div>
+      </div>
+      <button class="copy-btn" onclick="copyAddress()">Copy</button>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <p class="beckett">"Nothing happens. Nobody comes, nobody goes. It's awful." &mdash; Samuel Beckett</p>
+    <p>&copy; 2026 $GODOT &mdash; A devnet meme coin. Not financial advice. Not anything, really. Just waiting.</p>
+  </footer>
+
+  <script>
+    // Floating coins background
+    const bg = document.getElementById('bgAnimation');
+    const symbols = ['$', 'G', 'O', 'D', 'O', 'T', '...', '?'];
+    for (let i = 0; i < 30; i++) {
+      const coin = document.createElement('div');
+      coin.className = 'floating-coin';
+      coin.textContent = symbols[Math.floor(Math.random() * symbols.length)];
+      coin.style.left = Math.random() * 100 + '%';
+      coin.style.fontSize = (Math.random() * 20 + 14) + 'px';
+      coin.style.animationDuration = (Math.random() * 15 + 10) + 's';
+      coin.style.animationDelay = (Math.random() * 10) + 's';
+      coin.style.color = Math.random() > 0.5 ? '#FFD700' : '#B8860B';
+      bg.appendChild(coin);
+    }
+
+    // Wait timer (counts from deployment time)
+    const deployTime = new Date('2026-03-11T00:00:00Z');
+    function updateWaitTime() {
+      const now = new Date();
+      const diff = now - deployTime;
+      const days = Math.floor(diff / 86400000);
+      const hours = Math.floor((diff % 86400000) / 3600000);
+      const mins = Math.floor((diff % 3600000) / 60000);
+      document.getElementById('waitTime').textContent = `${days}d ${hours}h ${mins}m`;
+    }
+    updateWaitTime();
+    setInterval(updateWaitTime, 60000);
+
+    // Copy address
+    function copyAddress() {
+      navigator.clipboard.writeText('9mgsokj4HoDXngy2owU7AFKNaR1NNZTLx2PBxvdx2Nak');
+      const btn = document.querySelector('.copy-btn');
+      btn.textContent = 'Copied!';
+      setTimeout(() => btn.textContent = 'Copy', 2000);
+    }
+  </script>
+</body>
+</html>
