@@ -1,0 +1,15 @@
+{
+  "name": "GODOT",
+  "symbol": "GODOT",
+  "description": "The meme coin you'll always be waiting for. Inspired by Beckett's masterpiece — everyone's talking about it, nobody's seen it pump. Shall we go? Yes, let's go. They do not move. $GODOT",
+  "image": "https://hice-bot.github.io/godot-assets/logo.png",
+  "properties": {
+    "files": [
+      {
+        "uri": "https://hice-bot.github.io/godot-assets/logo.png",
+        "type": "image/png"
+      }
+    ],
+    "category": "image"
+  }
+}
